@@ -2,7 +2,7 @@
 
 vivo X60（V2046A / PD2046 / Exynos 1080 / Android 13）的**临时 ROOT** 工具：GhostLock 任意写原语提权 + KernelSU-Next（LKM 模式），**不刷 boot、不碰分区**，重启即失效。
 
-> 当前版本：**2.9.6**（2026-12-09，修正赞助弹窗只保留支付宝，并包含 2.9.5 的误报失败/启动闪退修复）
+> 当前版本：**2.9.6**
 
 - 内核：`5.4.210-android11-2-ga33ed033e3ff`（KASLR=0）
 - Bootloader：锁定，不改动
@@ -38,12 +38,28 @@ vivo X60（V2046A / PD2046 / Exynos 1080 / Android 13）的**临时 ROOT** 工�
 - 冷启动全流程（重启 → 拉起 Shizuku → 部署 → 一键 ROOT）实测通过
 - 2.9.5 修复：ROOT 已成功但 APP 误报失败（改为抓取脚本内 `su -c id` / `ksu_on.sh` 的 `uid=0`，再探测 `su` 与 `/data/adb/ksu/bin/su`）
 - 2.9.5 修复：启动闪退（补齐 Shizuku `IShizukuApplication` AIDL 依赖）
-- 2.9.6 修正：赞助弹窗只保留支付宝，移除微信文案（`支付宝 扫一扫（仅支持支付宝）`）
+
+## 鸣谢
+
+本项目在适配 KernelSU-Next（LKM 模式）时参考了以下公开项目与资料，在此致谢：
+
+- [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next)：KernelSU 内核模块、管理器与 LKM 方案。
+- [KearChen/xper5-so53b-docomo-root](https://github.com/KearChen/xper5-so53b-docomo-root)：5.4.210 内核机型的 ROOT / KSU 适配思路参考。
+- GhostLock 与临时 ROOT 相关公开研究：任意写原语、cred 替换与提权链路的思路来源。
+
+以上项目仅作思路与技术参考，本仓库针对 vivo X60（Exynos 1080 / 5.4.210）做了单独适配。
 
 ## 注意
 
 - **不要 `rmmod kernelsu`**：会立刻 panic，换版本只能整机重启。
 - 每次重启都要重跑，且 `doroot` 必须是该 boot 的第一次执行（假锁槽每 boot 只有 14 个）。
-- 只用于自己持有的设备；刷机/提权有风险，后果自负。
+
+## 免责声明
+
+本项目仅面向机主本人持有的设备，用于学习、调试与备份，不提供任何形式的可用性或稳定性保证。
+
+ROOT、加载内核模块、切换 SELinux、重启设备等操作均有风险，可能导致**设备变砖、无法开机、数据丢失、硬件损坏、保修失效**，甚至需要清空数据或送修。
+
+不同机型、系统版本、内核版本和安全补丁都可能造成结果不一致。请先备份重要数据，并确认自己能承担后果；使用本项目即视为同意自行承担全部风险，作者不承担任何直接或间接责任。
 
 技术细节见仓库内 `X60_Root完整技术文档.md`。
